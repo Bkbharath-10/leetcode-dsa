@@ -1,13 +1,14 @@
 class Solution:
     def flipLights(self, n: int, presses: int) -> int:
-        dp = [
-            [0, 1, 1, 1],
-            [0, 2, 3, 4],
-            [0, 2, 4, 7],
-            [0, 2, 4, 8]
-        ]
-
         n = min(n, 3)
-        presses = min(presses, 3)
 
-        return dp[presses][n]
+        if presses == 0:
+            return 1
+        if n == 1:
+            return 2
+        if n == 2:
+            return 3 if presses == 1 else 4
+        if presses == 1:
+            return 4
+
+        return 7 if presses == 2 else 8
