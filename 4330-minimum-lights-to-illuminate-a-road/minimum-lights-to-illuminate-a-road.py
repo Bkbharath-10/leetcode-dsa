@@ -1,24 +1,24 @@
-class Solution(object):
-    def minLights(self, lights):
-        """
-        :type lights: List[int]
-        :rtype: int
-        """
+class Solution:
+    def minLights(self, lights: List[int]) -> int:
         n = len(lights)
-        d = [0] * (n + 1)
-        for i, v in enumerate(lights):
-            if v > 0:
-                d[max(0, i - v)] += 1
-                d[min(n - 1, i + v) + 1] -= 1
-        c = 0
+        reach = -1
+
         for i in range(n):
-            c += d[i]
-            d[i] = c  # d[i] is how many bulbs light position i
-        ans = i = 0
-        while i < n:
-            if d[i] == 0:
-                ans += 1
-                i += 3  # new bulb at i+1 lights i..i+2
+            if lights[i] > 0:
+                reach = max(reach, i + lights[i])
+            elif i <= reach:
+                lights[i] = -1
+
+        left, gap, ans = n, 0, 0
+
+        for i in range(n - 1, -1, -1):
+            if lights[i] > 0:
+                left = min(left, i - lights[i])
+
+            if lights[i] == 0 and i < left:
+                gap += 1
             else:
-                i += 1
-        return ans
+                ans += (gap + 2) // 3
+                gap = 0
+
+        return ans + (gap + 2) // 3
